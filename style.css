@@ -13,3 +13,18 @@
 @media(max-width:600px){.header nav{gap:17px;font-size:12px}.brand-wordmark{width:102px}.header .share{font-size:12px}.hero-copy{top:26%;left:7vw}.hero-copy h1{font-size:clamp(60px,17vw,92px);line-height:1.02;letter-spacing:-.06em}.hero-copy .eyebrow{font-size:10px;letter-spacing:.08em}.intro{max-width:20em;font-size:14px;line-height:1.6;letter-spacing:0}.hero-foot{font-size:12px;gap:12px}.hero-foot .study-note{font-size:12px;max-width:12em;line-height:1.6}.scroll-cue{font-size:12px;gap:10px}.manifesto-title{font-size:13vw;max-width:14ch;line-height:1.12;margin-top:45px;margin-bottom:36px}.manifesto-bottom p{font-size:16px;line-height:1.8}.quiet{font-size:10px;letter-spacing:.05em}.story h2{font-size:11vw}.story p{font-size:15px;line-height:1.7;max-width:22em}.story-en{margin-top:26px;font-size:24vw}.sequence-note{font-size:10px;letter-spacing:.08em}.collection h2{font-size:12vw;line-height:1.1}.collection h2 em{display:inline}.collection-status{font-size:10px;line-height:1.8}.project-info strong{font-size:27px}.project-meta{font-size:12px;letter-spacing:.02em}.project-count{font-size:12px}.closing h2{font-size:15vw;line-height:1.05}.copy-button{font-size:14px}.back-top{font-size:12px}.footer{font-size:10px}.footer>a{font-size:17px}.footer>span:last-child{margin-left:0}.footer .brand{color:#fff}}
 
 @media(max-width:600px){.header nav{gap:12px;font-size:14px}.header .share{font-size:14px}.hero-copy .eyebrow{font-size:12px}.quiet,.sequence-note,.collection-status,.footer{font-size:12px}.hero-copy h1{font-size:clamp(60px,17vw,92px)}}
+
+/* Highstar: bodywork blue with orange detailing. */
+:root{--accent:#83bddb;--blue:#83bddb;--orange:#ff9a4a;--paper:#f1f3f4}
+.progress{background:linear-gradient(90deg,var(--blue) 0%,var(--blue) 78%,var(--orange) 100%)}
+nav a:hover,.back-top:hover{color:var(--blue)}nav a:after{background:var(--orange)}
+.share{border-color:#83bddb70}.share:hover{background:#83bddb18;border-color:var(--blue)}
+.share-dot{background:var(--orange);border-color:var(--orange)}
+.hero-copy .eyebrow,.sequence-copy>.eyebrow,.collection>.eyebrow,.closing>.eyebrow{color:var(--blue)}
+.scroll-track i{background:var(--orange)}.sequence-dots span.active{background:var(--orange)}
+.copy-button{border-color:var(--orange);color:var(--orange)}.copy-button:hover{background:var(--orange);color:#101419}
+.project:hover .project-info strong,.project:focus-visible .project-info strong{color:var(--blue)}
+.project-open{border-color:#ff9a4ab3;color:#fff}.project-meta{color:#a7b7c2}
+.gallery-close:hover,.gallery-prev:not(:disabled):hover,.gallery-next:not(:disabled):hover{border-color:var(--blue);background:#83bddb18}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:var(--orange)}
+.dialog-copy{background:var(--blue)}
