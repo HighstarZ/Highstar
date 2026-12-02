@@ -28,3 +28,7 @@ nav a:hover,.back-top:hover{color:var(--blue)}nav a:after{background:var(--orang
 .gallery-close:hover,.gallery-prev:not(:disabled):hover,.gallery-next:not(:disabled):hover{border-color:var(--blue);background:#83bddb18}
 button:focus-visible,a:focus-visible,input:focus-visible{outline-color:var(--orange)}
 .dialog-copy{background:var(--blue)}
+
+.gallery-original{font-size:14px;color:var(--blue);text-decoration:underline;text-underline-offset:5px}.gallery-bottom{flex-wrap:wrap;row-gap:10px}@media(max-width:600px){.gallery-original{flex-basis:100%;text-align:center}.gallery-bottom{column-gap:16px}}
+
+.gallery-dialog[open]{grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px}.gallery-load-status{margin:0;min-height:1.4em;text-align:center;font-size:14px;color:var(--muted)}
