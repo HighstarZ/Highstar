@@ -122,3 +122,18 @@ filmStart.addEventListener('click',()=>{filmPaused=false;playCurrent();});
 window.addEventListener('scroll',queueFilms,{passive:true});window.addEventListener('resize',queueFilms);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)filmPlayers.forEach(v=>v.pause());else queueFilms();});
 queueFilms();
+
+// Keep the supplied profile codes intact; purchases are handled on Xiaohongshu.
+const socialProfiles={xiaohongshu:{title:'Xiaohongshu',id:'4923952974'},douyin:{title:'Douyin',id:'72355327274'}};
+const socialDialog=$('.social-dialog');
+$$('[data-social]').forEach(button=>button.addEventListener('click',()=>{
+ const key=button.dataset.social,p=socialProfiles[key];
+ $('#social-dialog-title').textContent=p.title;
+ $('.social-dialog-qr').src=key+'-qr.png';$('.social-dialog-qr').alt='Highstar '+p.title+' profile QR code';
+ $('.social-dialog-id').textContent='Highstar · ID: '+p.id;
+ $('.social-save').href=key+'-profile-card.jpg';
+ $('.social-dialog-help').textContent=key==='xiaohongshu'?'Scan in Xiaohongshu to visit my profile and purchase stickers. On your phone, save the profile card and scan it from your photo library.':'Scan in Douyin to find me. On your phone, save the profile card and scan it from your photo library.';
+ socialDialog.showModal();
+}));
+$('.social-dialog-close').addEventListener('click',()=>socialDialog.close());
+socialDialog.addEventListener('click',event=>{if(event.target===socialDialog){const r=socialDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)socialDialog.close();}});
