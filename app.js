@@ -94,3 +94,19 @@ gallery.addEventListener('keydown',e=>{
 $('#year').textContent=String(new Date().getFullYear());
 if(reduced){stories.forEach(node=>{node.classList.add('active');node.removeAttribute('aria-hidden');});}
 renderScroll();
+
+// Load only the chosen film, and pause when it leaves the viewport.
+const films=[{"file": "highstar-film-09.mp4", "source": "\u5965\u8feaA6_Avant\u8fc8\u68ee\u84dd-\u90ca\u91ce\u9ad8\u901f\u5de6\u524d\u8ddf\u62cd_8s_ 2.MP4", "poster": "film-09-poster.webp", "duration": 8.0, "title": "Blue in motion"}, {"file": "highstar-film-01.mp4", "source": "156_raw.MP4", "poster": "film-01-poster.webp", "duration": 28.1, "title": "In good company"}, {"file": "highstar-film-02.mp4", "source": "232_raw.MP4", "poster": "film-02-poster.webp", "duration": 52.3, "title": "Small scale, big passion"}, {"file": "highstar-film-03.mp4", "source": "813294320.503082_25951791601533.MP4", "poster": "film-03-poster.webp", "duration": 7.2, "title": "Along the green"}, {"file": "highstar-film-04.mp4", "source": "813294341.822011_26171791601548.MP4", "poster": "film-04-poster.webp", "duration": 11.5, "title": "Through the trees"}, {"file": "highstar-film-05.mp4", "source": "813294361.072393_26341791601565.MP4", "poster": "film-05-poster.webp", "duration": 14.4, "title": "Follow the line"}, {"file": "highstar-film-06.mp4", "source": "9725_raw.MP4", "poster": "film-06-poster.webp", "duration": 20.8, "title": "Orange on the road"}, {"file": "highstar-film-07.mov", "source": "copy_F30B5B33-0308-4DC5-B04B-FFA62A9E1866.MOV", "poster": "film-07-poster.webp", "duration": 20.4, "title": "Studio in motion"}, {"file": "highstar-film-08.mp4", "source": "\u5927\u98de\u673a 2.MP4", "poster": "film-08-poster.webp", "duration": 13.7, "title": "Under the flight path"}];
+const filmSection=$('.films'),filmPlayer=$('.film-player'),filmStart=$('.film-start'),filmStatus=$('.film-status');
+let filmVisible=false,filmChosen=0,filmLoaded=-1,filmUserPaused=false;
+function loadFilm(){if(filmLoaded===filmChosen)return;const f=films[filmChosen];filmLoaded=filmChosen;filmPlayer.src='https://highstar-photos-1548320259.cos.ap-guangzhou.myqcloud.com/'+f.file;filmPlayer.load();}
+async function startFilm(){loadFilm();filmStart.hidden=true;try{await filmPlayer.play();}catch(e){if(e.name!=='AbortError'&&filmVisible)filmStart.hidden=false;}}
+filmPlayer.addEventListener('pause',()=>{if(filmVisible&&!document.hidden&&!filmPlayer.ended)filmUserPaused=true;});
+filmPlayer.addEventListener('play',()=>{filmUserPaused=false;filmStart.hidden=true;filmStatus.textContent='';});
+filmPlayer.addEventListener('waiting',()=>{filmStatus.textContent='Loading film…';});
+filmPlayer.addEventListener('playing',()=>{filmStatus.textContent='';});
+filmPlayer.addEventListener('error',()=>{filmStatus.textContent='This film could not play in your browser. Try another film.';filmStart.hidden=false;});
+filmStart.addEventListener('click',()=>{filmUserPaused=false;startFilm();});
+$$('.film-choice').forEach(button=>button.addEventListener('click',()=>{filmChosen=Number(button.dataset.film);const f=films[filmChosen];filmUserPaused=false;filmPlayer.poster=f.poster;filmPlayer.setAttribute('aria-label',f.title);filmStatus.textContent='';$$('.film-choice').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));loadFilm();if(filmVisible)startFilm();}));
+if('IntersectionObserver' in window){new IntersectionObserver(entries=>{for(const entry of entries){filmVisible=entry.isIntersecting&&entry.intersectionRatio>=.35;if(filmVisible&&!document.hidden){if(!filmUserPaused&&!reduced)startFilm();else if(reduced)filmStart.hidden=false;}else{filmPlayer.pause();}}},{threshold:[0,.35]}).observe($('.film-stage'));}else filmStart.hidden=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)filmPlayer.pause();else if(filmVisible&&!filmUserPaused&&!reduced)startFilm();});
